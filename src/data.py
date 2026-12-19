@@ -22,6 +22,32 @@ def city_coords(*frames):
     return pd.concat(parts).drop_duplicates("city").set_index("city")
 
 
+def daily_market_index(*frames):
+    # market_index is a daily market level plus a little per-load noise,
+    # so the mean over all loads on a date is a good stand-in for that date
+    mi = pd.concat([df[["date", "market_index"]] for df in frames])
+    return mi.groupby("date")["market_index"].mean()
+
+
+def clean(df, daily_mi, weight_fill):
+    df = df.copy()
+
+    # ~0.6% of weights are negative. Their magnitudes look exactly like the normal
+    # weight distribution, so this is a sign error, not a different kind of load.
+    df["weight_neg"] = (df["weight"] < 0).astype(int)
+    df["weight"] = df["weight"].abs()
+    df["weight_missing"] = df["weight"].isna().astype(int)
+    df["weight"] = df["weight"].fillna(df["equipment"].map(weight_fill))
+
+    df["mi_missing"] = df["market_index"].isna().astype(int)
+    df["market_index"] = df["market_index"].fillna(df["date"].map(daily_mi))
+    return df
+
+
+def weight_medians(train):
+    return train.assign(weight=train["weight"].abs()).groupby("equipment")["weight"].median()
+
+
 def rate_outlier_mask(df, low=0.75, high=1.33, min_loads=3):
     """Flag posted rates that are far off their lane's usual rate per mile.
 
