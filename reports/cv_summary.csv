@@ -1,0 +1,12 @@
+model,mae,mae_clean,mape,median_ape,2025-03 to 2025-05,2025-05 to 2025-07,2025-07 to 2025-09,2025-09 to 2025-11
+Naive: lane+equipment median rate,367.62,324.57,18.79,5.59,565.41,407.66,279.93,217.48
+Naive: lane median rate/mile x distance,185.87,140.92,8.36,4.51,191.16,223.03,176.85,152.46
+Starter LightGBM (log rate),156.29,111.22,6.81,3.47,187.1,157.0,146.61,134.44
+"LightGBM, cleaned, no trend",119.07,73.56,5.15,2.71,113.29,103.39,113.38,146.23
+"LightGBM, cleaned + trend",92.43,46.59,4.11,1.48,94.05,93.99,90.27,91.41
+LightGBM + lane target encoding,92.06,46.22,4.1,1.46,93.98,93.13,90.21,90.89
+LightGBM + quote_signal,128.37,83.04,5.82,1.65,202.18,96.36,127.46,87.47
+"Ridge (log-linear, city one-hots)",94.26,48.45,4.18,1.53,92.05,94.21,94.36,96.4
+Ridge with city one-hots + LightGBM residual,90.06,44.21,4.0,1.38,89.99,89.1,90.92,90.2
+Ridge + LightGBM residual (final),89.57,43.71,3.98,1.36,88.58,89.12,90.42,90.15
+Final model without market_index,140.72,95.62,6.21,3.84,93.93,89.45,203.33,176.19

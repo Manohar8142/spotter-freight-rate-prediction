@@ -1,0 +1,45 @@
+model,fold,n_train,n_test,mae,mape,median_ape,mae_clean
+Naive: lane+equipment median rate,2025-03 to 2025-05,9255,9855,565.414,30.531,7.834,534.063
+Naive: lane median rate/mile x distance,2025-03 to 2025-05,9255,9855,191.161,9.764,5.332,156.422
+Starter LightGBM (log rate),2025-03 to 2025-05,9255,9855,187.101,8.698,4.72,152.323
+"LightGBM, cleaned, no trend",2025-03 to 2025-05,9255,9855,113.292,5.294,2.661,77.637
+"LightGBM, cleaned + trend",2025-03 to 2025-05,9255,9855,94.053,4.533,1.745,58.143
+LightGBM + lane target encoding,2025-03 to 2025-05,9255,9855,93.981,4.53,1.728,58.07
+LightGBM + quote_signal,2025-03 to 2025-05,9255,9855,202.181,9.789,1.791,167.561
+"Ridge (log-linear, city one-hots)",2025-03 to 2025-05,9255,9855,92.053,4.448,1.641,56.114
+Ridge with city one-hots + LightGBM residual,2025-03 to 2025-05,9255,9855,89.994,4.35,1.559,54.042
+Ridge + LightGBM residual (final),2025-03 to 2025-05,9255,9855,88.583,4.318,1.517,52.604
+Final model without market_index,2025-03 to 2025-05,9255,9855,93.926,4.491,1.73,58.026
+Naive: lane+equipment median rate,2025-05 to 2025-07,19110,9696,407.661,19.713,6.987,362.826
+Naive: lane median rate/mile x distance,2025-05 to 2025-07,19110,9696,223.027,9.606,6.001,176.03
+Starter LightGBM (log rate),2025-05 to 2025-07,19110,9696,157.0,6.631,3.6,109.644
+"LightGBM, cleaned, no trend",2025-05 to 2025-07,19110,9696,103.39,4.297,1.82,55.551
+"LightGBM, cleaned + trend",2025-05 to 2025-07,19110,9696,93.987,3.929,1.429,46.055
+LightGBM + lane target encoding,2025-05 to 2025-07,19110,9696,93.134,3.897,1.399,45.184
+LightGBM + quote_signal,2025-05 to 2025-07,19110,9696,96.36,3.885,1.275,48.555
+"Ridge (log-linear, city one-hots)",2025-05 to 2025-07,19110,9696,94.213,3.913,1.392,46.349
+Ridge with city one-hots + LightGBM residual,2025-05 to 2025-07,19110,9696,89.104,3.689,1.217,41.179
+Ridge + LightGBM residual (final),2025-05 to 2025-07,19110,9696,89.121,3.689,1.218,41.189
+Final model without market_index,2025-05 to 2025-07,19110,9696,89.446,3.741,1.248,41.59
+Naive: lane+equipment median rate,2025-07 to 2025-09,28806,9671,279.929,14.2,4.008,233.232
+Naive: lane median rate/mile x distance,2025-07 to 2025-09,28806,9671,176.848,7.424,3.544,129.048
+Starter LightGBM (log rate),2025-07 to 2025-09,28806,9671,146.609,6.165,2.97,98.484
+"LightGBM, cleaned, no trend",2025-07 to 2025-09,28806,9671,113.378,4.797,2.52,64.699
+"LightGBM, cleaned + trend",2025-07 to 2025-09,28806,9671,90.268,3.96,1.444,41.353
+LightGBM + lane target encoding,2025-07 to 2025-09,28806,9671,90.214,3.955,1.427,41.291
+LightGBM + quote_signal,2025-07 to 2025-09,28806,9671,127.465,5.707,2.352,79.145
+"Ridge (log-linear, city one-hots)",2025-07 to 2025-09,28806,9671,94.357,4.105,1.575,45.455
+Ridge with city one-hots + LightGBM residual,2025-07 to 2025-09,28806,9671,90.923,3.953,1.438,42.006
+Ridge + LightGBM residual (final),2025-07 to 2025-09,28806,9671,90.42,3.932,1.414,41.5
+Final model without market_index,2025-07 to 2025-09,28806,9671,203.327,8.958,7.304,155.951
+Naive: lane+equipment median rate,2025-09 to 2025-11,38477,9523,217.484,10.702,3.539,168.155
+Naive: lane median rate/mile x distance,2025-09 to 2025-11,38477,9523,152.455,6.663,3.149,102.196
+Starter LightGBM (log rate),2025-09 to 2025-11,38477,9523,134.443,5.744,2.579,84.412
+"LightGBM, cleaned, no trend",2025-09 to 2025-11,38477,9523,146.234,6.22,3.834,96.336
+"LightGBM, cleaned + trend",2025-09 to 2025-11,38477,9523,91.413,4.027,1.304,40.815
+LightGBM + lane target encoding,2025-09 to 2025-11,38477,9523,90.894,4.003,1.286,40.323
+LightGBM + quote_signal,2025-09 to 2025-11,38477,9523,87.474,3.903,1.18,36.883
+"Ridge (log-linear, city one-hots)",2025-09 to 2025-11,38477,9523,96.404,4.259,1.5,45.874
+Ridge with city one-hots + LightGBM residual,2025-09 to 2025-11,38477,9523,90.204,3.993,1.288,39.614
+Ridge + LightGBM residual (final),2025-09 to 2025-11,38477,9523,90.154,3.989,1.275,39.563
+Final model without market_index,2025-09 to 2025-11,38477,9523,176.192,7.667,5.075,126.906

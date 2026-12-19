@@ -1,0 +1,13 @@
+seed,model,n_test,mae,mape,median_ape
+1,Naive: lane median rate/mile x distance,2215,222.641,11.123,6.887
+1,"LightGBM, cleaned + trend",2215,89.38,4.823,1.49
+1,Ridge with city one-hots + LightGBM residual,2215,103.547,5.454,2.033
+1,Ridge + LightGBM residual (final),2215,88.948,4.826,1.504
+2,Naive: lane median rate/mile x distance,1797,262.634,10.204,7.024
+2,"LightGBM, cleaned + trend",1797,91.244,3.882,1.42
+2,Ridge with city one-hots + LightGBM residual,1797,112.51,4.638,2.169
+2,Ridge + LightGBM residual (final),1797,90.124,3.842,1.365
+3,Naive: lane median rate/mile x distance,1553,272.916,10.024,6.888
+3,"LightGBM, cleaned + trend",1553,108.122,3.713,1.444
+3,Ridge with city one-hots + LightGBM residual,1553,116.741,4.051,1.756
+3,Ridge + LightGBM residual (final),1553,106.422,3.657,1.333

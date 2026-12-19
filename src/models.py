@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 from sklearn.linear_model import Ridge
 
-from .features import LinearDesign, add_basic
+from .features import MARKET_FEATURES, TREE_FEATURES, LaneEncoder, LinearDesign, add_basic
 
 GBM_PARAMS = dict(
     objective="regression",
@@ -81,3 +81,90 @@ class StarterGBM:
 
     def predict(self, df):
         return np.exp(self.model_.predict(self._prep(df)))
+
+
+class TreeModel:
+    """LightGBM alone on log(rate per mile), after dropping bad labels.
+
+    trend=True removes a linear time trend before fitting and adds it back after,
+    because trees can't extrapolate past the last month they saw.
+    """
+
+    def __init__(self, use_market=True, trend=True, lane_te=False, extra=()):
+        self.use_market, self.trend, self.lane_te = use_market, trend, lane_te
+        self.features = TREE_FEATURES + (MARKET_FEATURES if use_market else []) + list(extra)
+
+    def _X(self, df, fit=False):
+        X = df[self.features]
+        if self.lane_te:
+            enc = self.encoder_.fit_transform(df) if fit else self.encoder_.transform(df)
+            X = X.join(enc)
+        return X
+
+    def fit(self, df):
+        df, self.n_dropped_ = drop_bad_labels(df, self.use_market)
+        y = log_rpm(df)
+        self.slope_ = 0.0
+        if self.trend:
+            # slope on time from the linear model, holding market, distance, weight, city fixed
+            design = LinearDesign(self.use_market).fit(df)
+            self.slope_ = Ridge(alpha=1.0).fit(design.transform(df), y).coef_[5]  # column 5 is t
+        self.encoder_ = LaneEncoder()
+        self.gbm_ = lgb.LGBMRegressor(**GBM_PARAMS).fit(self._X(df, fit=True), y - self.slope_ * df["t"])
+        return self
+
+    def predict(self, df):
+        df = add_basic(df)
+        return np.exp(self.gbm_.predict(self._X(df)) + self.slope_ * df["t"].to_numpy()) * df["distance"].to_numpy()
+
+
+class LinearModel:
+    """Ridge on log(rate per mile): distance curve, weight, market index, time trend,
+    city one-hots, quarter-end spline."""
+
+    def __init__(self, use_market=True, use_cities=True):
+        self.use_market = use_market
+        self.use_cities = use_cities
+
+    def fit(self, df):
+        df, self.n_dropped_ = drop_bad_labels(df, self.use_market)
+        return self.fit_clean(df)
+
+    def fit_clean(self, df):
+        self.design_ = LinearDesign(self.use_market, self.use_cities).fit(df)
+        self.ridge_ = Ridge(alpha=1.0).fit(self.design_.transform(df), log_rpm(df))
+        return self
+
+    def predict_log(self, df):
+        return self.ridge_.predict(self.design_.transform(df))
+
+    def predict(self, df):
+        df = add_basic(df)
+        return np.exp(self.predict_log(df)) * df["distance"].to_numpy()
+
+
+class HybridModel:
+    """Final model: a Ridge for the parts that have to extrapolate (time trend, market
+    level, distance curve, weight, quarter-end ramp), then LightGBM on its residuals
+    for the non-linear distance / location / weight structure.
+
+    The Ridge gets no city one-hots by default. Location is left to the trees, which see
+    coordinates, so the 8 cities that only show up in validation.csv are still placed
+    sensibly instead of getting a zero city effect.
+    """
+
+    def __init__(self, use_market=True, use_cities=False):
+        self.use_market = use_market
+        self.use_cities = use_cities
+
+    def fit(self, df):
+        clean, self.n_dropped_ = drop_bad_labels(df, self.use_market)
+        self.linear_ = LinearModel(self.use_market, self.use_cities).fit_clean(clean)
+        resid = log_rpm(clean) - self.linear_.predict_log(clean)
+        self.gbm_ = lgb.LGBMRegressor(**GBM_PARAMS).fit(clean[TREE_FEATURES], resid)
+        return self
+
+    def predict(self, df):
+        df = add_basic(df)
+        log_pred = self.linear_.predict_log(df) + self.gbm_.predict(df[TREE_FEATURES])
+        return np.exp(log_pred) * df["distance"].to_numpy()
