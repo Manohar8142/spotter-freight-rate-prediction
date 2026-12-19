@@ -1,0 +1,11 @@
+train_test: 48,000 loads, 2025-01-01 to 2025-10-31
+validation: 12,000 loads, 2025-11-01 to 2025-12-31
+equipment: {'Dry Van': 27202, 'Reefer': 12045, 'Flatbed': 8753}
+cities: 64 in training; 8 new in validation (Allentown, Charlotte, Chicago, Jackson, Knoxville, Laredo, Norfolk, San Diego), touching 1,447 validation loads
+missing weight: 300, negative weight: 292, missing market_index: 374
+rate/mile: median 2.15, 1st pct 1.67, 99th pct 3.18, min 0.33, max 14.13
+rates >25% off their lane's usual rate/mile: 598 (1.2%)
+rate/mile by equipment (median): Dry Van 2.05, Flatbed 2.22, Reefer 2.31
+daily rate level ~ 0.50% per month drift + 0.109 x market_index (residual sd 0.87%, raw sd 2.36%)
+corr(quote_signal, rate/mile) by month: 1: +0.45, 2: +0.48, 3: +0.49, 4: -0.47, 5: -0.46, 6: +0.48, 7: -0.47, 8: -0.01, 9: +0.48, 10: -0.43
+corr(quote_signal, distance) in validation by month: 11: +0.02, 12: +0.01
